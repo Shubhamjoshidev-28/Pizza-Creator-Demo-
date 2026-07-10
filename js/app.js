@@ -337,22 +337,11 @@ async function loadSettings() {
 }
 
 async function fetchMenuConfig() {
-  try {
-    const response = await fetch("data/menu.json", { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    // fetch() is blocked entirely when the page is opened via file://
-    // (no local server). Fall back to the menu embedded at build time
-    // in data/menu-fallback.js so the menu still shows up.
-    if (window.__MENU_FALLBACK__) {
-      console.warn("data/menu.json fetch failed, using embedded fallback menu.", error);
-      return window.__MENU_FALLBACK__;
-    }
-    throw error;
+  const response = await fetch("data/menu.json", { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
   }
+  return await response.json();
 }
 
 async function loadMenu() {
